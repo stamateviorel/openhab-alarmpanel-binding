@@ -18,6 +18,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.regex.Pattern;
 
+import javax.annotation.security.RolesAllowed;
 import javax.ws.rs.Consumes;
 import javax.ws.rs.DELETE;
 import javax.ws.rs.GET;
@@ -35,6 +36,7 @@ import org.openhab.binding.alarmpanel.internal.AlarmPanelBindingConstants;
 import org.openhab.binding.alarmpanel.internal.handler.AlarmPanelBridgeHandler;
 import org.openhab.binding.alarmpanel.internal.pin.PinRecord;
 import org.openhab.binding.alarmpanel.internal.pin.PinStore;
+import org.openhab.core.auth.Role;
 import org.openhab.core.io.rest.RESTConstants;
 import org.openhab.core.io.rest.RESTResource;
 import org.openhab.core.thing.Thing;
@@ -79,6 +81,7 @@ import com.google.gson.JsonObject;
 @JaxrsApplicationSelect("(" + JaxrsWhiteboardConstants.JAX_RS_NAME + "=" + RESTConstants.JAX_RS_NAME + ")")
 @JSONRequired
 @Path("/" + AlarmPanelRestResource.PATH)
+@RolesAllowed({ Role.ADMIN })
 @Produces(MediaType.APPLICATION_JSON)
 @NonNullByDefault
 public class AlarmPanelRestResource implements RESTResource {
